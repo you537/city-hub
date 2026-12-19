@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنشاء حساب | City Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#0d9488;--primary-dark:#0f766e;--primary-light:#ccfbf1;
+  --accent:#f59e0b;--accent-dark:#d97706;
+  --dark:#0f172a;--ink:#111827;--gray:#64748b;--light:#f8fafc;
+  --white:#fff;--border:#e2e8f0;
+  --radius:16px;
+  --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+  --shadow-md:0 8px 24px rgba(15,23,42,.08);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.15);
+  --shadow-primary:0 10px 30px rgba(13,148,136,.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--ink);direction:rtl;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+
+.navbar{background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.nav-inner{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;color:var(--primary-dark);display:flex;align-items:center;gap:6px;letter-spacing:-.3px}
+.logo b{color:var(--accent);font-weight:900}
+.nav-actions{display:flex;gap:8px;align-items:center}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:13px 24px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:15px;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;box-shadow:var(--shadow-primary)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(13,148,136,.4)}
+.btn-outline{background:#fff;color:var(--primary-dark);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary-light)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:rgba(0,0,0,.05)}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:9px}
+.btn-block{width:100%}
+
+.auth-wrap{min-height:calc(100vh - 62px);display:grid;grid-template-columns:1fr 1.1fr;background:var(--light)}
+@media(max-width:900px){.auth-wrap{grid-template-columns:1fr}}
+
+.auth-side{background:linear-gradient(135deg,#0f172a 0%,#0f766e 50%,#0d9488 100%);color:#fff;padding:60px 50px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden}
+.auth-side::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(245,158,11,.25),transparent 55%),radial-gradient(circle at 15% 85%,rgba(255,255,255,.08),transparent 55%)}
+.auth-side-inner{position:relative;z-index:1;max-width:480px}
+.auth-side h2{font-size:clamp(28px,3.5vw,42px);font-weight:900;margin-bottom:16px;letter-spacing:-1px;line-height:1.2}
+.auth-side h2 .gradient{background:linear-gradient(135deg,#fbbf24,#f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.auth-side p{font-size:16px;opacity:.92;margin-bottom:32px}
+.auth-features{display:flex;flex-direction:column;gap:16px}
+.auth-feature{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.15);padding:16px;border-radius:14px}
+.auth-feature .icon{width:44px;height:44px;border-radius:11px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.auth-feature h4{font-size:15px;font-weight:800;margin-bottom:4px}
+.auth-feature p{font-size:13px;opacity:.85;margin:0}
+
+.auth-form-wrap{display:flex;align-items:center;justify-content:center;padding:40px 20px}
+.auth-card{background:#fff;border-radius:20px;box-shadow:var(--shadow-lg);padding:40px 36px;width:100%;max-width:580px;border:1px solid var(--border)}
+.auth-card .head{margin-bottom:24px}
+.auth-card .head h1{font-size:26px;font-weight:900;margin-bottom:6px;letter-spacing:-.5px}
+.auth-card .head p{color:var(--gray);font-size:14.5px}
+
+/* ===== Type Tabs ===== */
+.type-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px}
+.type-tab{padding:20px 16px;border:2px solid var(--border);background:#fff;border-radius:14px;cursor:pointer;font-family:inherit;text-align:center;transition:.25s;position:relative}
+.type-tab:hover{border-color:var(--primary);background:var(--light)}
+.type-tab.active{border-color:var(--primary);background:linear-gradient(135deg,#ccfbf1,#f0fdfa);box-shadow:var(--shadow-primary)}
+.type-tab .emoji{font-size:32px;display:block;margin-bottom:8px}
+.type-tab .title{font-weight:900;font-size:15px;color:var(--ink);display:block;margin-bottom:3px}
+.type-tab .sub{font-size:12px;color:var(--gray);font-weight:600}
+.type-tab.active .title{color:var(--primary-dark)}
+
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:600px){.form-row{grid-template-columns:1fr}}
+.form-group{margin-bottom:16px}
+.form-group label{display:block;font-weight:800;font-size:13.5px;margin-bottom:8px;color:var(--ink)}
+.form-control{width:100%;padding:14px 18px;border:1.5px solid var(--border);border-radius:12px;font-family:inherit;font-size:15px;background:#f8fafc;color:var(--ink);outline:none;transition:.2s}
+.form-control:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(13,148,136,.15)}
+textarea.form-control{resize:vertical;min-height:90px;line-height:1.6}
+select.form-control{cursor:pointer}
+
+#shopFields{border-top:1px dashed var(--border);padding-top:20px;margin-top:20px;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+.section-title{font-size:14px;font-weight:900;color:var(--primary-dark);margin-bottom:14px;display:flex;align-items:center;gap:8px;padding-bottom:10px;border-bottom:2px solid var(--primary-light)}
+
+.auth-alt{text-align:center;margin-top:20px;font-size:14px;color:var(--gray)}
+.auth-alt a{color:var(--primary);font-weight:800}
+.auth-alt a:hover{text-decoration:underline}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--dark);color:#fff;padding:12px 24px;border-radius:12px;font-weight:700;z-index:9999;transition:.35s;opacity:0;box-shadow:var(--shadow-lg)}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.toast.success{background:linear-gradient(135deg,#0d9488,#0f766e)}
+.toast.error{background:linear-gradient(135deg,#ef4444,#dc2626)}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0f766e"/>
+        <circle cx="12" cy="9" r="2.5" fill="#fff"/>
+      </svg>
+      City<b>Hub</b>
+    </a>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+</header>
+
+<div class="auth-wrap">
+  <div class="auth-side">
+    <div class="auth-side-inner">
+      <h2>انضم إلى <span class="gradient">City Hub</span></h2>
+      <p>سجّل مجاناً كمشتري أو كمحل، وابدأ في تجربة تسوّق فريدة في مدينتك.</p>
+      <div class="auth-features">
+        <div class="auth-feature">
+          <div class="icon">🛍️</div>
+          <div>
+            <h4>للمشتريين</h4>
+            <p>اكتشف أقرب المحلات وتابع العروض أول بأول</p>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="icon">🏪</div>
+          <div>
+            <h4>للمحلات</h4>
+            <p>أنشئ بروفايل محلك وانشر إعلاناتك مجاناً</p>
+          </div>
+        </div>
+        <div class="auth-feature">
+          <div class="icon">✨</div>
+          <div>
+            <h4>مجاني تماماً</h4>
+            <p>لا توجد أي رسوم — استمتع بكل المميزات مجاناً</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <div class="head">
+        <h1>إنشاء حساب جديد</h1>
+        <p>اختر نوع الحساب واملأ بياناتك</p>
+      </div>
+
+      <div class="type-tabs">
+        <button type="button" class="type-tab active" data-type="buyer">
+          <span class="emoji">🛍️</span>
+          <span class="title">مشتري</span>
+          <span class="sub">اكتشف المحلات والعروض</span>
+        </button>
+        <button type="button" class="type-tab" data-type="shop">
+          <span class="emoji">🏪</span>
+          <span class="title">محل / تاجر</span>
+          <span class="sub">اعرض منتجاتك للزبائن</span>
+        </button>
+      </div>
+
+      <form id="regForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label id="nameLabel">الاسم الكامل</label>
+            <input type="text" id="name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="phone" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>البريد الإلكتروني</label>
+          <input type="email" id="email" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>كلمة المرور</label>
+            <input type="password" id="password" class="form-control" required minlength="6">
+          </div>
+          <div class="form-group">
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="confirm" class="form-control" required>
+          </div>
+        </div>
+
+        <div id="shopFields" style="display:none">
+          <div class="section-title">🏪 بيانات المحل</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>فئة المحل</label>
+              <select id="category" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label>ساعات العمل</label>
+              <input type="text" id="openTime" class="form-control" placeholder="مثال: 9:00 ص - 10:00 م">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>عنوان المحل</label>
+            <input type="text" id="address" class="form-control" placeholder="مثال: شارع التحرير، وسط البلد">
+          </div>
+          <div class="form-group">
+            <label>وصف المحل</label>
+            <textarea id="description" class="form-control" rows="3" placeholder="اكتب وصفاً قصيراً عن محلك..."></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">إنشاء الحساب ✨</button>
+      </form>
+      <p class="auth-alt">لديك حساب بالفعل؟ <a href="login.html">سجّل الدخول</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ========== City-Hub Core ========== */
+const CATEGORIES=[
+  {emoji:'🛒',name:'بقالة وسوبر ماركت'},{emoji:'🍽️',name:'مطاعم وكافيهات'},
+  {emoji:'💊',name:'صيدليات'},{emoji:'👕',name:'ملابس وأزياء'},
+  {emoji:'📚',name:'مكتبات وقرطاسية'},{emoji:'🚗',name:'سيارات وقطع غيار'},
+  {emoji:'📱',name:'إلكترونيات'},{emoji:'🏠',name:'أدوات منزلية'}
+];
+const DEFAULT_SHOPS=[
+  {id:1,type:'shop',name:'سوبر ماركت النور',email:'noor@cityhub.com',password:'123456',phone:'01001234567',category:'بقالة وسوبر ماركت',emoji:'🛒',address:'شارع التحرير، وسط البلد',description:'سوبر ماركت متكامل يقدم جميع السلع الغذائية والمنظفات بأسعار منافسة.',openTime:'8:00 ص - 11:00 م',lat:30.0444,lng:31.2357,rating:4.5},
+  {id:2,type:'shop',name:'مطعم البيت الشامي',email:'shami@cityhub.com',password:'123456',phone:'01002345678',category:'مطاعم وكافيهات',emoji:'🍽️',address:'شارع الجمهورية، وسط البلد',description:'أشهى المأكولات الشامية والمشاوي الطازجة يومياً.',openTime:'12:00 ظ - 2:00 ص',lat:30.0470,lng:31.2400,rating:4.8},
+  {id:3,type:'shop',name:'صيدلية الشفاء',email:'shefaa@cityhub.com',password:'123456',phone:'01003456789',category:'صيدليات',emoji:'💊',address:'شارع المستشفى',description:'صيدلية شاملة لجميع الأدوية ومستحضرات التجميل.',openTime:'24 ساعة',lat:30.0500,lng:31.2300,rating:4.6},
+  {id:4,type:'shop',name:'الأناقة للملابس',email:'anaqa@cityhub.com',password:'123456',phone:'01004567890',category:'ملابس وأزياء',emoji:'👕',address:'شارع الموديل',description:'أحدث صيحات الموضة بأسعار مناسبة للجميع.',openTime:'10:00 ص - 10:00 م',lat:30.0400,lng:31.2450,rating:4.4},
+  {id:5,type:'shop',name:'مكتبة المعرفة',email:'maarifa@cityhub.com',password:'123456',phone:'01005678901',category:'مكتبات وقرطاسية',emoji:'📚',address:'شارع المدرسة',description:'كل المستلزمات المدرسية والقرطاسية.',openTime:'9:00 ص - 9:00 م',lat:30.0520,lng:31.2380,rating:4.7},
+  {id:6,type:'shop',name:'قطع غيار الأمانة',email:'amana@cityhub.com',password:'123456',phone:'01006789012',category:'سيارات وقطع غيار',emoji:'🚗',address:'المنطقة الصناعية',description:'قطع غيار أصلية لجميع أنواع السيارات.',openTime:'9:00 ص - 7:00 م',lat:30.0350,lng:31.2500,rating:4.3}
+];
+const DEFAULT_POSTS=[
+  {id:101,shopId:1,title:'عرض خاص على المنظفات',content:'خصم 20% على جميع المنظفات هذا الأسبوع!',price:'خصم 20%',createdAt:Date.now()-86400000*2},
+  {id:102,shopId:2,title:'وجبة العائلة الجديدة',content:'وجبة عائلية كاملة + مشروبات بسعر خاص 120 جنيه فقط.',price:'120 جنيه',createdAt:Date.now()-86400000},
+  {id:103,shopId:4,title:'تشكيلة خريف 2024',content:'وصلت حديثاً تشكيلة الخريف بألوان جديدة رائعة.',price:'تبدأ من 150 جنيه',createdAt:Date.now()-3600000*5}
+];
+function getUsers(){try{return JSON.parse(localStorage.getItem('cityhub_users')||'[]')}catch(e){return[]}}
+function setUsers(u){localStorage.setItem('cityhub_users',JSON.stringify(u))}
+function getPosts(){try{return JSON.parse(localStorage.getItem('cityhub_posts')||'[]')}catch(e){return[]}}
+function setPosts(p){localStorage.setItem('cityhub_posts',JSON.stringify(p))}
+function getCurrentUser(){const id=localStorage.getItem('cityhub_currentUser');if(!id)return null;return getUsers().find(u=>String(u.id)===String(id))||null}
+function setCurrentUser(id){if(id)localStorage.setItem('cityhub_currentUser',id);else localStorage.removeItem('cityhub_currentUser')}
+function seedData(){if(!localStorage.getItem('cityhub_users'))setUsers(DEFAULT_SHOPS);if(!localStorage.getItem('cityhub_posts'))setPosts(DEFAULT_POSTS)}
+seedData();
+function toast(msg,type){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=msg;t.className='toast show '+(type||'');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500)}
+function logout(){setCurrentUser(null);location.href='index.html'}
+function renderNav(){const el=document.getElementById('navActions');if(!el)return;const u=getCurrentUser();if(u){const dash=u.type==='shop'?'dashboard.html':'account.html';el.innerHTML=`<a href="${dash}" class="btn btn-outline btn-sm">${u.type==='shop'?'⚙️ لوحة المحل':'👤 حسابي'}</a><button class="btn btn-primary btn-sm" onclick="logout()">خروج</button>`}else{el.innerHTML=`<a href="login.html" class="btn btn-ghost btn-sm">دخول</a><a href="register.html" class="btn btn-primary btn-sm">إنشاء حساب</a>`}}
+
+/* ========== Page Logic ========== */
+renderNav();
+let userType='buyer';
+
+document.querySelectorAll('.type-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.type-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    userType=tab.dataset.type;
+    document.getElementById('shopFields').style.display=userType==='shop'?'block':'none';
+    document.getElementById('nameLabel').textContent=userType==='shop'?'اسم المحل':'الاسم الكامل';
+  });
+});
+
+document.getElementById('category').innerHTML=CATEGORIES.map(c=>`<option value="${c.name}">${c.emoji} ${c.name}</option>`).join('');
+
+document.getElementById('regForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('name').value.trim();
+  const email=document.getElementById('email').value.trim().toLowerCase();
+  const phone=document.getElementById('phone').value.trim();
+  const password=document.getElementById('password').value;
+  const confirm=document.getElementById('confirm').value;
+
+  if(password!==confirm){toast('كلمتا المرور غير متطابقتين ❌','error');return}
+  if(password.length<6){toast('كلمة المرور يجب أن تكون 6 أحرف على الأقل ❌','error');return}
+
+  const users=getUsers();
+  if(users.some(u=>u.email.toLowerCase()===email)){toast('البريد الإلكتروني مستخدم بالفعل ❌','error');return}
+
+  const newId=users.reduce((m,u)=>Math.max(m,Number(u.id)||0),0)+1;
+  const newUser={id:newId,type:userType,name,email,phone,password};
+
+  if(userType==='shop'){
+    newUser.category=document.getElementById('category').value;
+    newUser.address=document.getElementById('address').value.trim();
+    newUser.description=document.getElementById('description').value.trim();
+    newUser.openTime=document.getElementById('openTime').value.trim();
+    newUser.emoji=(CATEGORIES.find(c=>c.name===newUser.category)||{}).emoji||'🏪';
+    newUser.rating=4.5;
+    // Add coordinates near Cairo
+    newUser.lat=30.0444+(Math.random()-.5)*.05;
+    newUser.lng=31.2357+(Math.random()-.5)*.05;
+  }
+
+  users.push(newUser);
+  setUsers(users);
+  setCurrentUser(newId);
+  toast('تم إنشاء الحساب بنجاح 🎉','success');
+  setTimeout(()=>{location.href=userType==='shop'?'dashboard.html':'account.html'},700);
+});
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>

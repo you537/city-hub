@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحل | City Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --primary:#0d9488;--primary-dark:#0f766e;--primary-light:#ccfbf1;
+  --accent:#f59e0b;--accent-dark:#d97706;
+  --dark:#0f172a;--ink:#111827;--gray:#64748b;--light:#f8fafc;
+  --white:#fff;--border:#e2e8f0;
+  --radius:16px;--radius-sm:12px;
+  --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+  --shadow-md:0 8px 24px rgba(15,23,42,.08);
+  --shadow-lg:0 20px 50px rgba(15,23,42,.15);
+  --shadow-primary:0 10px 30px rgba(13,148,136,.3);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Cairo',sans-serif;background:var(--light);color:var(--ink);direction:rtl;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.container{max-width:1280px;margin:0 auto;padding:0 20px}
+
+/* ===== Loader ===== */
+#loader{position:fixed;inset:0;background:linear-gradient(135deg,#0f766e,#0d9488);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;z-index:99999;transition:opacity .5s,visibility .5s}
+#loader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loader-logo{display:flex;align-items:center;gap:10px;color:#fff;font-size:28px;font-weight:900}
+.loader-spinner{width:40px;height:40px;border:3px solid rgba(255,255,255,.2);border-top-color:#fff;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Nav ===== */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:23px;font-weight:900;color:var(--primary-dark);display:flex;align-items:center;gap:6px;letter-spacing:-.3px}
+.logo b{color:var(--accent);font-weight:900}
+.nav-links{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.nav-links a{padding:8px 14px;border-radius:10px;font-weight:700;font-size:14.5px;color:var(--ink);transition:.2s;display:flex;align-items:center;gap:6px}
+.nav-links a:hover{background:var(--primary-light);color:var(--primary-dark)}
+.nav-links a.active{background:var(--primary);color:#fff;box-shadow:var(--shadow-primary)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+
+/* ===== Buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 22px;border-radius:11px;border:none;cursor:pointer;font-family:inherit;font-weight:800;font-size:14.5px;transition:.25s;white-space:nowrap}
+.btn-primary{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;box-shadow:var(--shadow-primary)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(13,148,136,.4)}
+.btn-outline{background:#fff;color:var(--primary-dark);border:2px solid var(--primary)}
+.btn-outline:hover{background:var(--primary-light)}
+.btn-accent{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;box-shadow:0 10px 30px rgba(245,158,11,.3)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:rgba(0,0,0,.05)}
+.btn-sm{padding:8px 16px;font-size:13px;border-radius:9px}
+.btn-lg{padding:14px 28px;font-size:15px;border-radius:12px}
+.btn-block{width:100%}
+
+/* ===== Shop Hero ===== */
+.shop-hero{position:relative;padding:60px 0 70px;color:#fff;overflow:hidden}
+.shop-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(245,158,11,.2),transparent 55%)}
+.shop-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(to top,var(--light),transparent)}
+.shop-hero-inner{position:relative;z-index:1;display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.shop-avatar{width:110px;height:110px;border-radius:24px;background:rgba(255,255,255,.2);backdrop-filter:blur(12px);border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:58px;flex-shrink:0;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.shop-hero-info{flex:1;min-width:240px}
+.shop-hero-info h1{font-size:clamp(26px,3.5vw,38px);font-weight:900;margin-bottom:8px;letter-spacing:-.5px}
+.shop-hero-info .desc{font-size:15px;opacity:.94;margin-bottom:14px;max-width:600px}
+.shop-hero-info .badges{display:flex;gap:8px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.22);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);padding:5px 13px;border-radius:20px;font-size:12.5px;font-weight:800}
+.badge.rating{background:rgba(245,158,11,.85);border-color:rgba(245,158,11,.5)}
+
+/* ===== Info Card ===== */
+.info-card-wrap{margin-top:-40px;position:relative;z-index:2}
+.info-card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow-lg);padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;border:1px solid var(--border)}
+.info-item{display:flex;gap:14px;align-items:flex-start}
+.info-item .icon{width:44px;height:44px;border-radius:11px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;color:var(--primary-dark)}
+.info-item .text{flex:1;min-width:0}
+.info-item .label{font-size:12px;color:var(--gray);font-weight:700;margin-bottom:3px}
+.info-item .value{font-size:14.5px;font-weight:800;color:var(--ink);word-wrap:break-word}
+.info-item .value a{color:var(--primary-dark)}
+.info-item .value a:hover{text-decoration:underline}
+
+/* ===== Sections ===== */
+.section{padding:50px 0}
+.section-head{margin-bottom:30px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-head h2{font-size:26px;font-weight:900;letter-spacing:-.5px;display:flex;align-items:center;gap:10px}
+.section-head h2 .count{background:var(--primary);color:#fff;padding:2px 12px;border-radius:20px;font-size:14px;font-weight:800}
+
+/* ===== Posts ===== */
+.posts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.post-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-sm);transition:.3s;position:relative;overflow:hidden;opacity:0;transform:translateY(20px);animation:cardIn .5s forwards}
+@keyframes cardIn{to{opacity:1;transform:translateY(0)}}
+.post-card::before{content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(to bottom,#0d9488,#0f766e);opacity:0;transition:.3s}
+.post-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.post-card:hover::before{opacity:1}
+.post-title{font-size:17px;font-weight:900;margin-bottom:10px;color:var(--ink)}
+.post-price{display:inline-flex;align-items:center;gap:4px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;font-size:13px;font-weight:800;padding:5px 14px;border-radius:20px;margin-bottom:12px;box-shadow:0 4px 12px rgba(245,158,11,.3)}
+.post-content{font-size:14px;color:#374151;white-space:pre-wrap;line-height:1.75}
+.post-meta{font-size:12.5px;color:var(--gray);margin-top:14px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.post-meta span{display:flex;align-items:center;gap:4px}
+
+/* ===== Empty ===== */
+.empty{text-align:center;padding:60px 20px;color:var(--gray);background:#fff;border-radius:var(--radius);border:1px dashed var(--border)}
+.empty .icon{font-size:64px;margin-bottom:12px}
+.empty h3{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:6px}
+
+/* ===== Related ===== */
+.related-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.related-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px;display:flex;gap:12px;align-items:center;transition:.25s;box-shadow:var(--shadow-sm)}
+.related-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:var(--primary)}
+.related-emoji{width:48px;height:48px;border-radius:11px;background:linear-gradient(135deg,#0d9488,#0f766e);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.related-info{flex:1;min-width:0}
+.related-info h4{font-size:14.5px;font-weight:800;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.related-info .cat{font-size:11.5px;color:var(--gray)}
+
+/* ===== Footer ===== */
+footer{background:#0f172a;color:#94a3b8;padding:40px 0;margin-top:60px;text-align:center;font-size:14px}
+footer a{color:var(--accent);font-weight:700}
+
+/* ===== Back to top ===== */
+#backTop{position:fixed;bottom:24px;right:24px;width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;border:none;cursor:pointer;font-size:20px;box-shadow:var(--shadow-primary);z-index:900;display:none;align-items:center;justify-content:center;transition:.25s}
+#backTop.show{display:flex}
+#backTop:hover{transform:translateY(-3px);background:var(--primary-dark)}
+
+@media(max-width:900px){
+  .nav-links{display:none}
+  .shop-avatar{width:90px;height:90px;font-size:46px}
+  .info-card-wrap{margin-top:-30px}
+  .info-card{padding:18px;gap:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-logo">
+    <svg width="36" height="36" viewBox="0 0 24 24" fill="none">
+      <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#fff"/>
+      <circle cx="12" cy="9" r="2.5" fill="#0d9488"/>
+    </svg>
+    CityHub
+  </div>
+  <div class="loader-spinner"></div>
+</div>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" fill="#0f766e"/>
+        <circle cx="12" cy="9" r="2.5" fill="#fff"/>
+      </svg>
+      City<b>Hub</b>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">🏠 الرئيسية</a>
+      <a href="shops.html" class="active">🏪 المحلات</a>
+      <a href="map.html">🗺️ الخريطة</a>
+      <a href="3d-city.html">🏙️ 3D</a>
+    </nav>
+    <div class="nav-actions" id="navActions"></div>
+  </div>
+</header>
+
+<div id="shopHero"></div>
+
+<div class="container info-card-wrap" id="infoCardWrap"></div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>📢 إعلانات ومنشورات المحل <span class="count" id="postsCount">0</span></h2>
+    </div>
+    <div class="posts-grid" id="postsGrid"></div>
+  </div>
+</section>
+
+<section class="section" style="background:#fff;border-top:1px solid var(--border)" id="relatedSection">
+  <div class="container">
+    <div class="section-head">
+      <h2>🏪 محلات مشابهة</h2>
+      <a href="shops.html" class="btn btn-outline btn-sm">كل المحلات ←</a>
+    </div>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</section>
+
+<footer>
+  © 2024 <a href="index.html">City Hub</a> — جميع الحقوق محفوظة
+</footer>
+
+<button id="backTop" aria-label="العودة للأعلى">↑</button>
+
+<script>
+/* ========== City-Hub Core ========== */
+const CATEGORIES=[
+  {emoji:'🛒',name:'بقالة وسوبر ماركت'},{emoji:'🍽️',name:'مطاعم وكافيهات'},
+  {emoji:'💊',name:'صيدليات'},{emoji:'👕',name:'ملابس وأزياء'},
+  {emoji:'📚',name:'مكتبات وقرطاسية'},{emoji:'🚗',name:'سيارات وقطع غيار'},
+  {emoji:'📱',name:'إلكترونيات'},{emoji:'🏠',name:'أدوات منزلية'}
+];
+const CAT_COLORS={
+  'بقالة وسوبر ماركت':['#10b981','#059669'],
+  'مطاعم وكافيهات':['#f59e0b','#d97706'],
+  'صيدليات':['#3b82f6','#2563eb'],
+  'ملابس وأزياء':['#ec4899','#db2777'],
+  'مكتبات وقرطاسية':['#8b5cf6','#7c3aed'],
+  'سيارات وقطع غيار':['#ef4444','#dc2626'],
+  'إلكترونيات':['#06b6d4','#0891b2'],
+  'أدوات منزلية':['#84cc16','#65a30d']
+};
+const DEFAULT_SHOPS=[
+  {id:1,type:'shop',name:'سوبر ماركت النور',email:'noor@cityhub.com',password:'123456',phone:'01001234567',category:'بقالة وسوبر ماركت',emoji:'🛒',address:'شارع التحرير، وسط البلد',description:'سوبر ماركت متكامل يقدم جميع السلع الغذائية والمنظفات بأسعار منافسة.',openTime:'8:00 ص - 11:00 م',lat:30.0444,lng:31.2357,rating:4.5},
+  {id:2,type:'shop',name:'مطعم البيت الشامي',email:'shami@cityhub.com',password:'123456',phone:'01002345678',category:'مطاعم وكافيهات',emoji:'🍽️',address:'شارع الجمهورية، وسط البلد',description:'أشهى المأكولات الشامية والمشاوي الطازجة يومياً.',openTime:'12:00 ظ - 2:00 ص',lat:30.0470,lng:31.2400,rating:4.8},
+  {id:3,type:'shop',name:'صيدلية الشفاء',email:'shefaa@cityhub.com',password:'123456',phone:'01003456789',category:'صيدليات',emoji:'💊',address:'شارع المستشفى',description:'صيدلية شاملة لجميع الأدوية ومستحضرات التجميل.',openTime:'24 ساعة',lat:30.0500,lng:31.2300,rating:4.6},
+  {id:4,type:'shop',name:'الأناقة للملابس',email:'anaqa@cityhub.com',password:'123456',phone:'01004567890',category:'ملابس وأزياء',emoji:'👕',address:'شارع الموديل',description:'أحدث صيحات الموضة بأسعار مناسبة للجميع.',openTime:'10:00 ص - 10:00 م',lat:30.0400,lng:31.2450,rating:4.4},
+  {id:5,type:'shop',name:'مكتبة المعرفة',email:'maarifa@cityhub.com',password:'123456',phone:'01005678901',category:'مكتبات وقرطاسية',emoji:'📚',address:'شارع المدرسة',description:'كل المستلزمات المدرسية والقرطاسية.',openTime:'9:00 ص - 9:00 م',lat:30.0520,lng:31.2380,rating:4.7},
+  {id:6,type:'shop',name:'قطع غيار الأمانة',email:'amana@cityhub.com',password:'123456',phone:'01006789012',category:'سيارات وقطع غيار',emoji:'🚗',address:'المنطقة الصناعية',description:'قطع غيار أصلية لجميع أنواع السيارات.',openTime:'9:00 ص - 7:00 م',lat:30.0350,lng:31.2500,rating:4.3}
+];
+const DEFAULT_POSTS=[
+  {id:101,shopId:1,title:'عرض خاص على المنظفات',content:'خصم 20% على جميع المنظفات هذا الأسبوع!',price:'خصم 20%',createdAt:Date.now()-86400000*2},
+  {id:102,shopId:2,title:'وجبة العائلة الجديدة',content:'وجبة عائلية كاملة + مشروبات بسعر خاص 120 جنيه فقط.',price:'120 جنيه',createdAt:Date.now()-86400000},
+  {id:103,shopId:4,title:'تشكيلة خريف 2024',content:'وصلت حديثاً تشكيلة الخريف بألوان جديدة رائعة.',price:'تبدأ من 150 جنيه',createdAt:Date.now()-3600000*5}
+];
+function getUsers(){try{return JSON.parse(localStorage.getItem('cityhub_users')||'[]')}catch(e){return[]}}
+function setUsers(u){localStorage.setItem('cityhub_users',JSON.stringify(u))}
+function getPosts(){try{return JSON.parse(localStorage.getItem('cityhub_posts')||'[]')}catch(e){return[]}}
+function setPosts(p){localStorage.setItem('cityhub_posts',JSON.stringify(p))}
+function getCurrentUser(){const id=localStorage.getItem('cityhub_currentUser');if(!id)return null;return getUsers().find(u=>String(u.id)===String(id))||null}
+function setCurrentUser(id){if(id)localStorage.setItem('cityhub_currentUser',id);else localStorage.removeItem('cityhub_currentUser')}
+function seedData(){if(!localStorage.getItem('cityhub_users'))setUsers(DEFAULT_SHOPS);if(!localStorage.getItem('cityhub_posts'))setPosts(DEFAULT_POSTS)}
+function migrateData(){const users=getUsers();let c=false;users.forEach(u=>{if(u.type==='shop'){if(u.lat==null||u.lng==null){u.lat=30.0444+(Math.random()-.5)*.04;u.lng=31.2357+(Math.random()-.5)*.04;c=true}if(u.rating==null){u.rating=+(4+Math.random()).toFixed(1);c=true}}});if(c)setUsers(users)}
+seedData();migrateData();
+function escapeHtml(s){return String(s==null?'':s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function logout(){setCurrentUser(null);location.href='index.html'}
+function renderNav(){const el=document.getElementById('navActions');if(!el)return;const u=getCurrentUser();if(u){const dash=u.type==='shop'?'dashboard.html':'account.html';el.innerHTML=`<a href="${dash}" class="btn btn-outline btn-sm">${u.type==='shop'?'⚙️ لوحة المحل':'👤 حسابي'}</a><button class="btn btn-primary btn-sm" onclick="logout()">خروج</button>`}else{el.innerHTML=`<a href="login.html" class="btn btn-ghost btn-sm">دخول</a><a href="register.html" class="btn btn-primary btn-sm">إنشاء حساب</a>`}}
+function timeAgo(ts){const d=Math.floor((Date.now()-ts)/1000);if(d<60)return 'الآن';if(d<3600)return `منذ ${Math.floor(d/60)} دقيقة`;if(d<86400)return `منذ ${Math.floor(d/3600)} ساعة`;if(d<86400*7)return `منذ ${Math.floor(d/86400)} يوم`;return new Date(ts).toLocaleDateString('ar-EG')}
+
+/* ========== Page Logic ========== */
+renderNav();
+
+const params=new URLSearchParams(location.search);
+const shopId=params.get('id');
+const shop=getUsers().find(u=>String(u.id)===String(shopId)&&u.type==='shop');
+
+if(!shop){
+  document.getElementById('shopHero').innerHTML=`
+    <div class="container" style="padding:80px 20px">
+      <div class="empty">
+        <div class="icon">❌</div>
+        <h3>المحل غير موجود</h3>
+        <p>ربما تم حذفه أو الرابط غير صحيح</p>
+        <a href="shops.html" class="btn btn-primary" style="margin-top:20px">العودة للمحلات</a>
+      </div>
+    </div>`;
+  document.getElementById('infoCardWrap').style.display='none';
+  document.getElementById('postsGrid').innerHTML='';
+  document.getElementById('postsCount').textContent='0';
+  document.getElementById('relatedSection').style.display='none';
+}else{
+  document.title=shop.name+' | City Hub';
+  const colors=CAT_COLORS[shop.category]||['#0d9488','#0f766e'];
+  const bg=`linear-gradient(135deg,${colors[0]},${colors[1]})`;
+  const posts=getPosts().filter(p=>String(p.shopId)===String(shop.id)).sort((a,b)=>b.createdAt-a.createdAt);
+
+  document.getElementById('shopHero').innerHTML=`
+    <div class="shop-hero" style="background:${bg}">
+      <div class="container shop-hero-inner">
+        <div class="shop-avatar">${shop.emoji||'🏪'}</div>
+        <div class="shop-hero-info">
+          <h1>${escapeHtml(shop.name)}</h1>
+          <div class="desc">${escapeHtml(shop.description||'')}</div>
+          <div class="badges">
+            <span class="badge">${escapeHtml(shop.category||'غير مصنف')}</span>
+            <span class="badge rating">⭐ ${shop.rating?Number(shop.rating).toFixed(1):'4.5'}</span>
+            <span class="badge">📢 ${posts.length} إعلان</span>
+          </div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('infoCardWrap').innerHTML=`
+    <div class="info-card">
+      <div class="info-item">
+        <div class="icon">📍</div>
+        <div class="text">
+          <div class="label">العنوان</div>
+          <div class="value">${escapeHtml(shop.address||'—')}</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">📱</div>
+        <div class="text">
+          <div class="label">الهاتف</div>
+          <div class="value"><a href="tel:${escapeHtml(shop.phone||'')}">${escapeHtml(shop.phone||'—')}</a></div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">🕐</div>
+        <div class="text">
+          <div class="label">ساعات العمل</div>
+          <div class="value">${escapeHtml(shop.openTime||'—')}</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="icon">✉️</div>
+        <div class="text">
+          <div class="label">البريد الإلكتروني</div>
+          <div class="value"><a href="mailto:${escapeHtml(shop.email||'')}">${escapeHtml(shop.email||'—')}</a></div>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('postsCount').textContent=posts.length;
+  const grid=document.getElementById('postsGrid');
+  if(!posts.length){
+    grid.innerHTML=`
+      <div class="empty" style="grid-column:1/-1">
+        <div class="icon">📭</div>
+        <h3>لا يوجد إعلانات منشورة بعد</h3>
+        <p>هذا المحل لم ينشر أي إعلانات حتى الآن</p>
+      </div>`;
+  }else{
+    grid.innerHTML=posts.map((p,idx)=>`
+      <div class="post-card" style="animation-delay:${idx*60}ms">
+        <div class="post-title">${escapeHtml(p.title||'')}</div>
+        ${p.price?`<span class="post-price">💰 ${escapeHtml(p.price)}</span>`:''}
+        <div class="post-content">${escapeHtml(p.content||'')}</div>
+        <div class="post-meta">
+          <span>🕐 ${timeAgo(p.createdAt)}</span>
+        </div>
+      </div>`).join('');
+  }
+
+  // Related shops (same category)
+  const related=getUsers().filter(u=>u.type==='shop'&&u.id!==shop.id&&u.category===shop.category).slice(0,4);
+  if(!related.length){
+    document.getElementById('relatedSection').style.display='none';
+  }else{
+    document.getElementById('relatedGrid').innerHTML=related.map(r=>`
+      <a href="shop.html?id=${r.id}" class="related-card">
+        <div class="related-emoji">${r.emoji||'🏪'}</div>
+        <div class="related-info">
+          <h4>${escapeHtml(r.name)}</h4>
+          <div class="cat">${escapeHtml(r.category||'')}</div>
+        </div>
+      </a>`).join('');
+  }
+}
+
+/* ========== Back to Top ========== */
+const btn=document.getElementById('backTop');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>400)btn.classList.add('show');
+  else btn.classList.remove('show');
+});
+btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+/* ========== Loader ========== */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{document.getElementById('loader').classList.add('hidden')},300);
+});
+</script>
+<script src="chatbot.js"></script>
+</body>
+</html>
